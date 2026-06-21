@@ -379,7 +379,7 @@ impl ByteStructUnspecifiedByteOrder for f64 {
         bytes.copy_from_slice(&self.to_bits().to_be_bytes()[..]);
     }
     fn read_bytes_default_be(bytes: &[u8]) -> Self {
-        f64::from_bits(u64::from_le_bytes([
+        f64::from_bits(u64::from_be_bytes([
             bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
         ]))
     }

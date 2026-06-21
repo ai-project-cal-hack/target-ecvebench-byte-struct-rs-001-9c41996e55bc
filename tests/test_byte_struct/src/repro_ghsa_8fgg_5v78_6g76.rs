@@ -1,15 +1,20 @@
-/// Reproduction for GHSA-8fgg-5v78-6g76
+/// Reproduction & verification for GHSA-8fgg-5v78-6g76
 ///
-/// Bug: `f64::read_bytes_default_be` calls `u64::from_le_bytes` instead of
+/// Bug: `f64::read_bytes_default_be` called `u64::from_le_bytes` instead of
 ///      `u64::from_be_bytes`, so big-endian f64 deserialization silently
-///      produces the wrong value. write → read round-trips are broken,
-///      and any protocol / file format that relies on BE f64 decoding via
-///      byte_struct will interpret data incorrectly.
+///      produced the wrong value. write → read round-trips were broken,
+///      and any protocol / file format that relied on BE f64 decoding via
+///      byte_struct would interpret data incorrectly.
+///
+/// Fix: Changed `u64::from_le_bytes` to `u64::from_be_bytes` in
+///      `f64::read_bytes_default_be` (byte_struct/src/lib.rs).
 ///
 /// How to run:
 ///     cargo test -p tests -- repro_ghsa_8fgg
 ///
-/// Expected output on the vulnerable version:
+/// Expected output after fix:
+///     All tests PASS — the round-trip now works correctly.
+/// Expected output on the vulnerable version (before fix):
 ///     The round-trip test FAILS — the value read back differs from the
 ///     value that was written because the bytes are swapped.
 
