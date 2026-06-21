@@ -1,3 +1,5 @@
+mod repro_ghsa_8fgg_5v78_6g76;
+
 use byte_struct::*;
 
 bitfields!(
